@@ -228,3 +228,215 @@
 </script>
 </body>
 </html>
+
+Then Commit and Sync Changes. After about a minute, check https://lungitude-new.vercel.app/privacy.html in an Incognito window.
+
+exclude third party services
+
+I removed the "Third-party services" section and renumbered the rest (now 11 sections). In VS Code, open www/privacy.html, press Ctrl + A, paste this, and save:
+
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lungitude+ Privacy Policy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#1a1a1a; --body:#3d3d3d; --dim:#6b6b6b; --line:#e6e6e6; --soft:#f7f7f7; --accent:#3a33c9; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:24px; }
+  html, body { margin:0; background:#fafafa; color:var(--ink); font-family:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  a { color:var(--accent); }
+  .top { display:flex; justify-content:space-between; align-items:center; padding:18px 28px; max-width:1240px; margin:0 auto; }
+  .logo { font-weight:600; font-size:21px; letter-spacing:-.01em; text-decoration:none; background:linear-gradient(90deg,#c77dff,#f0a8c8 60%,#f6b3a8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .logo span { color:#4fb6f0; -webkit-text-fill-color:#4fb6f0; }
+  .top a.contact { border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 16px; font-size:14px; font-weight:500; text-decoration:none; color:var(--ink); }
+  .sheet { max-width:1240px; margin:0 auto 40px; background:#fff; border:1px solid var(--line); border-radius:28px; overflow:hidden; }
+  .hero { background:linear-gradient(135deg,#0b0b3a 0%,#1a1a7c 55%,#3a33c9 100%); color:#fff; padding:72px 64px 60px; }
+  .hero .eyebrow { font-size:15px; font-weight:500; color:rgba(255,255,255,.72); margin:0 0 12px; }
+  .hero h1 { margin:0; font-size:clamp(32px, 4.4vw, 46px); line-height:1.15; font-weight:600; letter-spacing:-.02em; }
+  .hero p.intro { max-width:640px; margin:18px 0 0; font-size:18px; line-height:1.6; color:rgba(255,255,255,.8); }
+  .dates { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+  .dates span { border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.08); border-radius:999px; padding:10px 20px; font-size:15px; font-weight:500; }
+
+  .glance { padding:48px 64px 8px; }
+  h2 { font-size:26px; font-weight:600; letter-spacing:-.01em; margin:0 0 22px; }
+  h2::after { content:""; display:block; width:64px; height:4px; border-radius:2px; margin-top:12px; background:linear-gradient(90deg,#f06292,#4fc3f7); }
+  .gl { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:16px; }
+  .gl div { border:1px solid var(--line); border-radius:16px; padding:20px; background:#fff; }
+  .gl svg { width:26px; height:26px; display:block; margin-bottom:12px; }
+  .gl b { display:block; font-size:16px; font-weight:600; margin-bottom:6px; }
+  .gl p { margin:0; font-size:14.5px; line-height:1.55; color:var(--dim); }
+
+  .layout { display:grid; grid-template-columns:240px minmax(0,1fr); gap:56px; padding:48px 64px 64px; }
+  nav.toc { position:sticky; top:24px; align-self:start; }
+  nav.toc p { font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--dim); margin:0 0 12px; }
+  nav.toc a { display:block; padding:7px 12px; margin-left:-12px; border-radius:10px; font-size:14.5px; color:var(--body); text-decoration:none; line-height:1.4; }
+  nav.toc a:hover { background:var(--soft); }
+  nav.toc a.on { background:var(--soft); color:var(--ink); font-weight:600; }
+  article { max-width:760px; }
+  article section { padding-bottom:12px; }
+  article section + section { margin-top:28px; padding-top:36px; border-top:1px solid var(--line); }
+  article p, article li { font-size:16px; line-height:1.75; color:var(--body); }
+  article p { margin:0 0 14px; }
+  article ul { padding-left:22px; margin:0 0 14px; }
+  article li { margin-bottom:8px; }
+  .note { border:1px solid #e3e1ff; background:linear-gradient(160deg,#f4f3ff,#eef8ff); border-radius:16px; padding:18px 20px; margin:6px 0 18px; }
+  .note p { margin:0; }
+  footer { max-width:1240px; margin:0 auto; padding:0 28px 40px; color:var(--dim); font-size:14px; display:flex; gap:16px; flex-wrap:wrap; }
+  footer a { color:var(--dim); }
+
+  @media (max-width:980px) { .gl { grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  @media (max-width:860px) {
+    .hero { padding:44px 24px 36px; }
+    .hero p.intro { font-size:16px; }
+    .glance { padding:36px 24px 0; }
+    .layout { grid-template-columns:minmax(0,1fr); gap:24px; padding:36px 24px 40px; }
+    nav.toc { position:static; border:1px solid var(--line); border-radius:16px; padding:16px 18px; }
+    .sheet { border-radius:20px; margin:0 10px 30px; }
+  }
+  @media (max-width:520px) { .gl { grid-template-columns:minmax(0,1fr); } }
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="logo" href="./">lungitude<span>+</span></a>
+  <a class="contact" href="support.html">Support</a>
+</div>
+
+<div class="sheet">
+  <header class="hero">
+    <p class="eyebrow">Legal</p>
+    <h1>Lungitude+ Privacy Policy</h1>
+    <p class="intro">This policy explains what information Lungitude+ uses, why it is used, who it is shared with, and the choices available to you.</p>
+    <div class="dates"><span>Effective December 2, 2026</span><span>Last updated December 2, 2026</span></div>
+  </header>
+
+  <div class="glance">
+    <h2>At a glance</h2>
+    <div class="gl">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+        <b>Stored on your device</b><p>Your account, progress, and settings are saved only on your device.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        <b>Location stays local</b><p>Your location is used on your device to find the nearest monitor and is never sent to us.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>
+        <b>Chats are not stored</b><p>LCAI messages are sent to Google Gemini to generate a reply and are not kept on our server.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+        <b>No ads or tracking</b><p>We do not sell information, show advertising, or use analytics or tracking tools.</p></div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <p>Contents</p>
+      <a href="#overview">1. Overview</a>
+      <a href="#device">2. Information stored on your device</a>
+      <a href="#lcai">3. LCAI chat</a>
+      <a href="#location">4. Location</a>
+      <a href="#use">5. How information is used</a>
+      <a href="#retention">6. Retention and security</a>
+      <a href="#children">7. Children</a>
+      <a href="#choices">8. Your choices and rights</a>
+      <a href="#health">9. Health information</a>
+      <a href="#changes">10. Changes to this policy</a>
+      <a href="#contact">11. Contact us</a>
+    </nav>
+
+    <article>
+      <section id="overview">
+        <h2>1. Overview</h2>
+        <p>Lungitude+ (“Lungitude+,” “we,” “us,” or “our”) is an educational mobile application that provides air quality information, learning modules about wildfire smoke and lung health, and an AI health companion called LCAI. This Privacy Policy applies to the Lungitude+ iOS app and the Lungitude+ website.</p>
+        <p>Lungitude+ is designed to function with as little personal information as possible. We do not operate a database of user accounts, and we do not receive the information you save in the app.</p>
+        <div class="note"><p>By using Lungitude+, you agree to the practices described in this policy. If you do not agree, please do not use the app.</p></div>
+      </section>
+
+      <section id="device">
+        <h2>2. Information stored on your device</h2>
+        <p>When you create an account, Lungitude+ saves the following information <strong>only on your device</strong>:</p>
+        <ul>
+          <li>Your name, and your email address and date of birth if you choose to provide them</li>
+          <li>A scrambled (hashed) version of your password, rather than the password itself</li>
+          <li>Your learning progress, including XP, coins, streaks, completed activities, and items purchased in the Shop</li>
+          <li>Your app settings, such as theme preference</li>
+          <li>Your recent LCAI chat history</li>
+        </ul>
+        <p>This information is not transmitted to us and is not synced to the cloud. If you use the app as a guest, no account information is created.</p>
+      </section>
+
+      <section id="lcai">
+        <h2>3. LCAI chat</h2>
+        <p>When you send a message to LCAI, the text of your message and your recent conversation are sent through our server to Google’s Gemini service so that a reply can be generated. If you recently viewed an air quality station on the map, that station’s name and reading may be included to personalize the response.</p>
+        <p>Our server passes messages to Google and returns the reply to you. We do not store, review, or retain your messages. Google processes these messages in accordance with its own terms and privacy policy.</p>
+        <div class="note"><p>Please do not share sensitive personal, financial, or medical information in the chat. LCAI provides general educational information and can make mistakes.</p></div>
+      </section>
+
+      <section id="location">
+        <h2>4. Location</h2>
+        <p>If you tap the location button on the map, Lungitude+ requests access to your device’s location to identify the nearest air quality monitor. Your location is processed only on your device for this purpose. It is not stored and is not sent to us or to any third party.</p>
+        <p>Location access is optional. You may decline or turn it off at any time in <strong>Settings → Privacy &amp; Security → Location Services → Lungitude+</strong>. All other features of the app will continue to work.</p>
+      </section>
+
+      <section id="use">
+        <h2>5. How information is used</h2>
+        <p>Information is used only to operate the features of Lungitude+, including displaying air quality data, generating LCAI replies, and saving your progress on your device.</p>
+        <p>We do not sell or rent personal information. We do not display advertising, and we do not use analytics, advertising identifiers, or tools that track you across other apps or websites.</p>
+      </section>
+
+      <section id="retention">
+        <h2>6. Retention and security</h2>
+        <p>Information saved in the app remains on your device until you delete your account or uninstall the app. LCAI messages are not retained on our server after a reply is returned.</p>
+        <p>Connections between the app and our server use encrypted HTTPS. Passwords are stored in hashed form. No method of storage or transmission is completely secure, but we take reasonable measures to protect the information the app uses.</p>
+      </section>
+
+      <section id="children">
+        <h2>7. Children</h2>
+        <p>Lungitude+ is an educational app intended for a general audience and is not directed to children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided personal information through the app, please contact us and we will help remove it.</p>
+      </section>
+
+      <section id="choices">
+        <h2>8. Your choices and rights</h2>
+        <ul>
+          <li><strong>Delete your data:</strong> Go to <strong>Profile → Delete account</strong> to permanently remove your account, progress, Shop items, and chat history from your device. Uninstalling the app also removes this data.</li>
+          <li><strong>Location:</strong> You may allow, deny, or revoke location access at any time in your device settings.</li>
+          <li><strong>Use without an account:</strong> You may use all features of the app as a guest.</li>
+        </ul>
+        <p>Depending on where you live, including California, you may have rights to know about, access, correct, or delete personal information. Because Lungitude+ does not hold your account information, you can exercise these rights directly in the app. For any other request, please contact us.</p>
+      </section>
+
+      <section id="health">
+        <h2>9. Health information</h2>
+        <p>Lungitude+ provides general educational information based on guidance from agencies such as the U.S. Environmental Protection Agency and the Centers for Disease Control and Prevention. It is not medical advice and is not a substitute for professional diagnosis or treatment. Please consult a healthcare provider about health concerns. <strong>In an emergency, call 911.</strong></p>
+      </section>
+
+      <section id="changes">
+        <h2>10. Changes to this policy</h2>
+        <p>We may update this Privacy Policy from time to time. When we do, we will post the revised version on this page and update the effective date above. Continued use of Lungitude+ after changes are posted means you accept the revised policy.</p>
+      </section>
+
+      <section id="contact">
+        <h2>11. Contact us</h2>
+        <p>If you have questions about this Privacy Policy or how Lungitude+ handles information, please contact us:</p>
+        <p>Email: <a href="mailto:elenangynn@gmail.com">elenangynn@gmail.com</a><br>Support: <a href="support.html">Lungitude+ Support</a></p>
+      </section>
+    </article>
+  </div>
+</div>
+
+<footer><span>© 2026 Lungitude+</span><a href="support.html">Support</a><a href="#contact">Contact</a></footer>
+
+<script>
+  // highlight the current section in the contents list
+  const links = [...document.querySelectorAll('nav.toc a')];
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('article section').forEach((s) => obs.observe(s));
+</script>
+</body>
+</html>
