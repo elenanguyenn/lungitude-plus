@@ -3,124 +3,225 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support · Lungitude+</title>
+<title>Lungitude+ Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#1d1d2b; --dim:#4a4a5c; --brand:#3d5aa8; --bg:#f6f7fb; --card:#ffffff; --line:rgba(127,127,160,.25); --field:#f1f2f8; }
-  @media (prefers-color-scheme: dark) { :root { --ink:#f1f2f8; --dim:#b8bacb; --brand:#8fb3ff; --bg:#0b0b25; --card:#14143a; --field:#1d1d4a; } }
+  :root { --ink:#1a1a1a; --dim:#6b6b6b; --line:#e6e6e6; --soft:#f7f7f7; --accent:#3a33c9; --accent2:#4fb6f0; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  header { background:linear-gradient(135deg,#0b0b3a,#3a33c9); color:#fff; padding:36px 20px 28px; }
-  .wrap { max-width:760px; margin:0 auto; }
-  .brand { font-size:22px; font-weight:600; background:linear-gradient(90deg,#e6a8ff,#f6b3a8); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .brand b { color:#4fb6f0; -webkit-text-fill-color:#4fb6f0; font-weight:500; }
-  h1 { margin:8px 0 4px; font-size:30px; }
-  header p { margin:0; opacity:.85; }
-  main { padding:24px 20px 60px; }
-  h2 { font-size:21px; margin:30px 0 12px; }
-  p { color:var(--dim); }
-  a { color:var(--brand); }
-  details { background:var(--card); border:1px solid var(--line); border-radius:12px; margin:10px 0; }
-  summary { cursor:pointer; padding:14px 16px; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:12px; }
-  summary::-webkit-details-marker { display:none; }
-  summary::after { content:"+"; color:var(--brand); font-size:20px; line-height:1; }
-  details[open] summary::after { content:"–"; }
-  details p { margin:0; padding:0 16px 16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
-  label { display:block; font-weight:600; font-size:14px; margin:14px 0 6px; }
-  input, select, textarea { width:100%; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--field); color:var(--ink); font:inherit; }
+  html, body { margin:0; background:#fafafa; color:var(--ink); font-family:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  a { color:inherit; }
+  .top { display:flex; justify-content:space-between; align-items:center; padding:18px 28px; max-width:1240px; margin:0 auto; }
+  .logo { font-weight:600; font-size:21px; letter-spacing:-.01em; text-decoration:none; background:linear-gradient(90deg,#c77dff,#f0a8c8 60%,#f6b3a8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .logo span { color:#4fb6f0; -webkit-text-fill-color:#4fb6f0; }
+  .top a.contact { border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 16px; font-size:14px; font-weight:500; text-decoration:none; }
+  .sheet { max-width:1240px; margin:0 auto 40px; background:#fff; border:1px solid var(--line); border-radius:28px; overflow:hidden; }
+  .hero { background:linear-gradient(135deg,#0b0b3a 0%,#1a1a7c 55%,#3a33c9 100%); color:#fff; display:grid; grid-template-columns:1.1fr 1fr; gap:24px; align-items:center; padding:72px 64px 56px; }
+  .hero h1 { margin:0; font-size:clamp(30px, 4vw, 42px); line-height:1.2; font-weight:600; letter-spacing:-.02em; }
+  .hero h1 .sub { display:block; color:rgba(255,255,255,.72); font-weight:600; }
+  .pills { display:flex; flex-wrap:wrap; gap:12px; margin-top:36px; }
+  .pill { border:1px solid rgba(255,255,255,.35); background:rgba(255,255,255,.08); color:#fff; border-radius:999px; padding:14px 26px; font:500 17px "Inter", sans-serif; cursor:pointer; transition:background .15s, color .15s, border-color .15s; }
+  .pill:hover { background:rgba(255,255,255,.16); }
+  .pill.on { background:#fff; color:#1a1a7c; border-color:#fff; }
+  .art { position:relative; height:340px; }
+  .tile { position:absolute; width:96px; height:96px; border-radius:24px; background:linear-gradient(160deg,#ffffff,#eef0f4); box-shadow:0 18px 30px rgba(0,0,0,.28), inset 0 -6px 0 rgba(0,0,0,.04); display:grid; place-items:center; }
+  .tile svg { width:44px; height:44px; }
+  .orb { position:absolute; left:50%; top:50%; width:160px; height:160px; transform:translate(-50%,-50%); border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ffd1ea 0%, #f06292 40%, #7c4dff 100%); box-shadow:0 0 0 10px rgba(255,255,255,.06), 0 30px 60px rgba(240,98,146,.35), inset 0 -14px 24px rgba(0,0,0,.18), inset 0 10px 20px rgba(255,255,255,.35); display:grid; place-items:center; }
+  .orb span { font-size:80px; font-weight:300; color:#fff; line-height:1; margin-top:-8px; text-shadow:0 6px 16px rgba(0,0,0,.2); }
+  .t1 { left:8%; top:12%; } .t2 { left:calc(50% - 48px); top:-10%; } .t3 { right:4%; top:14%; } .t4 { left:6%; bottom:10%; } .t5 { left:calc(50% - 48px); bottom:-10%; } .t6 { right:4%; bottom:10%; }
+  section.articles { padding:8px 64px 40px; }
+  h2 { font-size:28px; font-weight:600; letter-spacing:-.01em; margin:0 0 28px; }
+  h2::after { content:""; display:block; width:64px; height:4px; border-radius:2px; margin-top:12px; background:linear-gradient(90deg,#f06292,#4fc3f7); }
+  section.articles { padding-top:44px !important; }
+  .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 520px)); gap:8px 40px; }
+  .card { min-width:0; text-align:left; background:none; border:0; padding:18px 18px 22px; border-radius:16px; cursor:pointer; font-family:inherit; color:inherit; transition:background .15s; }
+  .card:hover { background:var(--soft); }
+  .card .chip { display:block; margin-bottom:14px; color:#1a1a1a; }
+  .card svg { width:28px; height:28px; display:block; }
+  .card h3 { margin:0 0 8px; font-size:20px; font-weight:500; }
+  .card p { margin:0; color:var(--dim); font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .card.hide { display:none; }
+  .ticket { margin:0 64px 64px; padding:36px; border-radius:20px; background:linear-gradient(160deg,#f4f3ff,#eef8ff); border:1px solid #e3e1ff; }
+  .ticket p.lead { color:var(--dim); margin:-16px 0 20px; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  label { display:block; font-size:14px; font-weight:500; margin:14px 0 6px; }
+  input, select, textarea { width:100%; padding:13px 14px; border:1px solid #dcdcdc; border-radius:12px; background:#fff; font:16px "Inter", sans-serif; color:var(--ink); }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--accent2); border-color:transparent; }
   textarea { min-height:130px; resize:vertical; }
-  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  @media (max-width:560px) { .row { grid-template-columns:1fr; } }
-  button { margin-top:18px; width:100%; padding:14px; border:0; border-radius:10px; background:linear-gradient(90deg,#f06292,#4fc3f7); color:#fff; font-weight:600; font-size:16px; cursor:pointer; }
-  .note { font-size:13px; color:var(--dim); margin-top:10px; }
-  .ok { display:none; margin-top:14px; padding:12px 14px; border-radius:10px; background:rgba(76,175,80,.15); border-left:3px solid #4caf50; }
-  .err { color:#e53935; font-size:14px; min-height:18px; margin-top:8px; }
-  footer { max-width:760px; margin:0 auto; padding:0 20px 40px; font-size:14px; color:var(--dim); }
+  .send { margin-top:20px; border:0; border-radius:999px; padding:15px 30px; background:linear-gradient(90deg,#f06292,#4fc3f7); box-shadow:0 8px 20px rgba(79,195,247,.3); color:#fff; font:600 16px "Inter", sans-serif; cursor:pointer; }
+  .err { color:#d93025; font-size:14px; min-height:18px; margin-top:10px; }
+  .ok { display:none; margin-top:14px; padding:14px 16px; border-radius:12px; background:#e9f7ef; color:#1e6b3a; font-size:15px; }
+  .fine { font-size:13px; color:var(--dim); margin-top:14px; }
+  footer { max-width:1240px; margin:0 auto; padding:0 28px 40px; color:var(--dim); font-size:14px; display:flex; gap:16px; flex-wrap:wrap; }
+  /* article drawer */
+  .scrim { position:fixed; inset:0; background:rgba(0,0,0,.35); opacity:0; pointer-events:none; transition:opacity .2s; }
+  .scrim.on { opacity:1; pointer-events:auto; }
+  .drawer { position:fixed; top:0; right:0; height:100%; width:min(520px, 100%); background:#fff; padding:28px 32px; overflow-y:auto; transform:translateX(100%); transition:transform .25s ease; box-shadow:-20px 0 40px rgba(0,0,0,.08); }
+  .drawer.on { transform:none; }
+  .drawer .close { border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 14px; font:500 14px "Inter", sans-serif; cursor:pointer; }
+  .drawer h3 { font-size:26px; font-weight:600; margin:24px 0 16px; letter-spacing:-.01em; }
+  .drawer h4 { font-size:17px; margin:22px 0 6px; font-weight:600; }
+  .drawer p, .drawer li { color:#3d3d3d; line-height:1.65; font-size:16px; }
+  @media (max-width:860px) {
+    .hero { grid-template-columns:1fr; padding:44px 24px 36px; }
+    .art { display:none; }
+    section.articles { padding:8px 24px 24px; }
+    .grid { grid-template-columns:minmax(0,1fr); }
+    .ticket { margin:0 16px 32px; padding:24px 20px; }
+    .row { grid-template-columns:1fr; }
+    .sheet { border-radius:20px; margin:0 10px 30px; }
+    .pill { padding:12px 20px; font-size:15px; }
+  }
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="brand">lungitude<b>+</b></div><h1>Help &amp; Support</h1><p>Answers to common questions, or send us a help ticket.</p></div></header>
+<div class="top">
+  <a class="logo" href="./">lungitude<span>+</span></a>
+  <a class="contact" href="#ticket">Contact support</a>
+</div>
 
-<main class="wrap">
-  <h2>Frequently asked questions</h2>
+<div class="sheet">
+  <div class="hero">
+    <div>
+      <h1>Hi there,<span class="sub">How can Lungitude+ Support help?</span></h1>
+      <div class="pills" role="tablist">
+        <button class="pill on" data-filter="all">All topics</button>
+        <button class="pill" data-filter="map">Air quality map</button>
+        <button class="pill" data-filter="lcai">LCAI chat</button>
+        <button class="pill" data-filter="learn">Learning &amp; rewards</button>
+        <button class="pill" data-filter="account">Account &amp; privacy</button>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="orb"><span>+</span></div>
+      <div class="tile t1"><svg viewBox="0 0 24 24" fill="none" stroke="#3a33c9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+      <div class="tile t2"><svg viewBox="0 0 24 24" fill="none" stroke="#4fb6f0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/></svg></div>
+      <div class="tile t3"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f5b300"/><circle cx="12" cy="12" r="7.4" fill="#ffd54a"/><path d="m12 7 1.5 3.1 3.4.4-2.5 2.3.7 3.4L12 14.5l-3.1 1.7.7-3.4-2.5-2.3 3.4-.4z" fill="#fff6c2"/></svg></div>
+      <div class="tile t4"><svg viewBox="0 0 24 24" fill="none" stroke="#1e8e3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
+      <div class="tile t5"><svg viewBox="0 0 24 24" fill="none" stroke="#f06292" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></div>
+      <div class="tile t6"><svg viewBox="0 0 24 24" fill="none" stroke="#8e3fa8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h6"/></svg></div>
+    </div>
+  </div>
 
-  <details><summary>Why does the map say "Sample data"?</summary>
-    <p>Live readings come from the U.S. EPA AirNow network. If AirNow is temporarily unavailable or you are offline, the map shows sample readings so it still works. Tap the refresh button on the map to try again.</p></details>
+  <section class="articles">
+    <h2>Read support articles</h2>
+    <div class="grid" id="grid"></div>
+  </section>
 
-  <details><summary>How do I see the air quality near me?</summary>
-    <p>Open the Map tab and tap the location button. If nothing happens, allow location access in Settings → Privacy &amp; Security → Location Services → Lungitude+. You can also search any Southern California city or ZIP code.</p></details>
-
-  <details><summary>What do the map colors mean?</summary>
-    <p>Colors follow the U.S. EPA Air Quality Index: green (Good), yellow (Moderate), orange (Unhealthy for Sensitive Groups), red (Unhealthy), purple (Very Unhealthy), and maroon (Hazardous). Tap any station for health guidance.</p></details>
-
-  <details><summary>Why does LCAI say it is in offline mode?</summary>
-    <p>LCAI needs an internet connection to reach our AI service. When offline, it answers common questions from built-in information. Reconnect and try again for full answers.</p></details>
-
-  <details><summary>How do I earn coins and XP?</summary>
-    <p>Complete lessons, quizzes, games, videos, Safety Tips, and the Breathing Coach on the Home tab. The first completion of each activity each day earns the full reward. Spend coins in the Shop to customize LCAI.</p></details>
-
-  <details><summary>My coins or progress disappeared.</summary>
-    <p>Progress is saved on your device. Deleting the app, clearing its data, or using a different device will start fresh. If something else happened, send us a help ticket below.</p></details>
-
-  <details><summary>I forgot my password.</summary>
-    <p>Accounts are stored only on your device. You can create a new account from the Sign up screen or continue as a guest.</p></details>
-
-  <details><summary>How do I delete my account?</summary>
-    <p>Go to Profile → Delete account. This permanently removes your account, progress, and chat history from your device.</p></details>
-
-  <details><summary>Is the health information medical advice?</summary>
-    <p>No. Lungitude+ is educational and based on guidance from agencies such as the EPA and CDC. For medical concerns, talk with a healthcare provider. In an emergency, call 911.</p></details>
-
-  <h2>Submit a help ticket</h2>
-  <div class="card">
-    <p style="margin-top:0">Didn't find your answer? Fill out the form and your email app will open with your ticket ready to send.</p>
-    <form id="ticket" novalidate>
+  <div class="ticket" id="ticket">
+    <h2>Still need help?</h2>
+    <p class="lead">Send us a help ticket. Your email app will open with your ticket ready to send.</p>
+    <form id="form" novalidate>
       <div class="row">
-        <div><label for="name">Name</label><input id="name" autocomplete="name" required></div>
-        <div><label for="email">Your email</label><input id="email" type="email" autocomplete="email" required></div>
+        <div><label for="name">Name</label><input id="name" autocomplete="name"></div>
+        <div><label for="email">Your email</label><input id="email" type="email" autocomplete="email"></div>
       </div>
       <div class="row">
         <div><label for="topic">Topic</label>
           <select id="topic">
-            <option>App problem or bug</option>
-            <option>Air quality map</option>
-            <option>LCAI chat</option>
-            <option>Coins, XP, or Shop</option>
-            <option>Account or privacy</option>
-            <option>Feedback or suggestion</option>
-            <option>Other</option>
+            <option>App problem or bug</option><option>Air quality map</option><option>LCAI chat</option>
+            <option>Coins, XP, or Shop</option><option>Account or privacy</option><option>Feedback or suggestion</option><option>Other</option>
           </select></div>
         <div><label for="device">Device (optional)</label><input id="device" placeholder="e.g., iPhone 15, iOS 18"></div>
       </div>
       <label for="msg">How can we help?</label>
-      <textarea id="msg" required placeholder="Describe the issue and what you were doing when it happened."></textarea>
+      <textarea id="msg" placeholder="Describe the issue and what you were doing when it happened."></textarea>
       <div class="err" id="err" role="alert"></div>
-      <button type="submit">Send help ticket</button>
-      <div class="ok" id="ok">Your email app should now be open with your ticket. Press Send to submit it. If nothing opened, email us directly at <a class="mail"></a>.</div>
-      <p class="note">Please do not include sensitive medical information. We aim to respond within 2–3 business days.</p>
+      <button class="send" type="submit">Send help ticket</button>
+      <div class="ok" id="ok">Your email app should now be open with your ticket. Press Send to submit it. If nothing opened, email <a class="mail"></a>.</div>
+      <p class="fine">Please do not include sensitive medical information. We aim to respond within 2–3 business days. Email: <a class="mail"></a></p>
     </form>
   </div>
+</div>
 
-  <h2>Contact</h2>
-  <p>Email: <a class="mail"></a></p>
-</main>
+<footer><span>© 2026 Lungitude+</span><a href="privacy.html">Privacy Policy</a><a href="#ticket">Contact</a></footer>
 
-<footer>© 2026 Lungitude+ · <a href="privacy.html">Privacy Policy</a></footer>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <button class="close" id="close">Close</button>
+  <h3 id="dTitle"></h3>
+  <div id="dBody"></div>
+</aside>
 
 <script>
+  // 👉 Email that receives help tickets
   const SUPPORT_EMAIL = 'elenangynn@gmail.com';
 
+  const I = {
+    pin:'<path d="M12 21s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+    palette:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="10" r="1"/><path d="M12 21a3 3 0 0 1 0-6h2"/>',
+    refresh:'<path d="M4 4v6h6M20 20v-6h-6"/><path d="M20 10a8 8 0 0 0-14-4L4 10M4 14a8 8 0 0 0 14 4l2-4"/>',
+    chat:'<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/>',
+    coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2-.5-2.5-1.5M12 6.5V8M12 16v1.5"/>',
+    book:'<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+    user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
+    lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+    shield:'<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/>',
+    heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  };
+
+  const ARTICLES = [
+    { cat:'map', icon:'pin', title:'Finding air quality near you', desc:'Use your location or search any Southern California city or ZIP code.',
+      body:`<p>Open the <b>Map</b> tab and tap the location button to jump to the monitor closest to you. You can also type a city or ZIP code in the search bar.</p>
+        <h4>Location isn't working</h4><p>Go to <b>Settings → Privacy &amp; Security → Location Services → Lungitude+</b> and choose <b>While Using the App</b>. Your location is only used on your device to find the nearest monitor.</p>` },
+    { cat:'map', icon:'palette', title:'What the map colors mean', desc:'How PM2.5 readings translate into the EPA Air Quality Index.',
+      body:`<p>Each pin shows the Air Quality Index (AQI) for fine particles (PM2.5), using the U.S. EPA's 2024 categories:</p>
+        <ul><li><b>Green, Good (0–50):</b> air quality is satisfactory.</li><li><b>Yellow, Moderate (51–100):</b> unusually sensitive people should limit long outdoor exertion.</li><li><b>Orange, Unhealthy for Sensitive Groups (101–150)</b></li><li><b>Red, Unhealthy (151–200)</b></li><li><b>Purple, Very Unhealthy (201–300)</b></li><li><b>Maroon, Hazardous (301+)</b></li></ul>
+        <p>Tap any pin to see health guidance for that level.</p>` },
+    { cat:'map', icon:'refresh', title:'Why the map shows "Sample data"', desc:'What happens when live EPA AirNow readings are unavailable.',
+      body:`<p>Live readings come from the U.S. EPA AirNow network. If AirNow is temporarily unavailable or you're offline, the map shows sample readings so it keeps working.</p><p>Check your connection and tap the refresh button on the map. When live data loads, the status pill turns green and says <b>Live · AirNow</b>.</p>` },
+    { cat:'lcai', icon:'chat', title:'Getting the most from LCAI', desc:'Ask about wildfire smoke, masks, purifiers, and lung health.',
+      body:`<p>LCAI is your AI health companion. Try questions like "Is it safe to run outside today?" or "What mask works for wildfire smoke?"</p>
+        <h4>Offline mode</h4><p>LCAI needs internet to give full answers. When you're offline, it answers common questions from built-in information.</p>
+        <p>LCAI is educational and can make mistakes. Don't share sensitive personal or medical details in the chat.</p>` },
+    { cat:'learn', icon:'coin', title:'Earning coins and XP', desc:'How rewards, daily streaks, and the Shop work.',
+      body:`<p>Complete activities on the <b>Home</b> tab (lessons, quizzes, Firefighter Frenzy, videos, Safety Tips, and the Breathing Coach) to earn coins and XP.</p>
+        <p>The first completion of each activity each day earns the full reward; repeats still earn some XP. Complete at least one activity a day to keep your streak going. Spend coins in the <b>Shop</b> to customize LCAI.</p>` },
+    { cat:'learn', icon:'book', title:'Learning modules', desc:'Lessons, quizzes, games, and videos for every learning style.',
+      body:`<p>Lungitude+ offers several ways to learn about wildfire smoke and lung health:</p><ul><li><b>Lung Cancer Interactive:</b> a step-by-step lesson with quick checks</li><li><b>Smoke Shield Quiz:</b> test yourself and build a streak</li><li><b>Firefighter Frenzy:</b> a game about respiratory protection</li><li><b>Videos and Safety Tips:</b> quick visual learning</li><li><b>Breathing Coach:</b> a guided box-breathing routine</li></ul>` },
+    { cat:'account', icon:'user', title:'Your Lungitude+ account', desc:'Signing up, logging in, guest mode, and forgotten passwords.',
+      body:`<p>Your account and progress are stored <b>on your device</b>. You can create an account or tap <b>Continue as guest</b>.</p><h4>Forgot your password?</h4><p>Because accounts are stored only on your device, passwords can't be reset by email. Create a new account from the Sign up screen.</p><h4>Lost progress</h4><p>Deleting the app or switching devices starts fresh, since progress isn't synced online.</p>` },
+    { cat:'account', icon:'lock', title:'Data privacy', desc:'What Lungitude+ stores, what it shares, and how to delete it.',
+      body:`<p>Your account, progress, and settings stay on your device. LCAI messages are sent to Google Gemini to generate replies and aren't stored by us. Location is used only on your device. We don't sell data, show ads, or track you.</p><p><a href="privacy.html">Read the full Privacy Policy</a></p>` },
+    { cat:'account', icon:'shield', title:'Deleting your account', desc:'Permanently remove your account, progress, and chat history.',
+      body:`<p>Go to <b>Profile → Delete account</b> and confirm. This permanently removes your account, progress, shop items, and chat history from your device. Uninstalling the app also removes this data.</p>` },
+    { cat:'learn', icon:'heart', title:'Health information and safety', desc:'Lungitude+ is educational and not a substitute for medical care.',
+      body:`<p>Lungitude+ provides general education based on guidance from agencies such as the EPA and CDC. It is not medical advice.</p><p>For health concerns, talk with a healthcare provider. <b>In an emergency, call 911.</b></p>` },
+  ];
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = ARTICLES.map((a, i) => `<button class="card" data-cat="${a.cat}" data-i="${i}">
+      <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[a.icon]}</svg></span>
+      <h3>${a.title}</h3><p>${a.desc}</p></button>`).join('');
+
+  // topic pills filter the articles
+  document.querySelectorAll('.pill').forEach(p => p.addEventListener('click', () => {
+    document.querySelectorAll('.pill').forEach(x => x.classList.toggle('on', x === p));
+    const f = p.dataset.filter;
+    document.querySelectorAll('.card').forEach(c => c.classList.toggle('hide', f !== 'all' && c.dataset.cat !== f));
+    document.querySelector('.articles').scrollIntoView({ behavior:'smooth', block:'start' });
+  }));
+
+  // article drawer
+  const drawer = document.getElementById('drawer'), scrim = document.getElementById('scrim');
+  const open = a => { document.getElementById('dTitle').textContent = a.title; document.getElementById('dBody').innerHTML = a.body; drawer.classList.add('on'); scrim.classList.add('on'); document.getElementById('close').focus(); };
+  const close = () => { drawer.classList.remove('on'); scrim.classList.remove('on'); };
+  grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) open(ARTICLES[+c.dataset.i]); });
+  document.getElementById('close').onclick = close; scrim.onclick = close;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
   document.querySelectorAll('a.mail').forEach(a => { a.href = 'mailto:' + SUPPORT_EMAIL; a.textContent = SUPPORT_EMAIL; });
-  document.getElementById('ticket').addEventListener('submit', e => {
+  document.getElementById('form').addEventListener('submit', e => {
     e.preventDefault();
-    const v = id => document.getElementById(id).value.trim();
-    const err = document.getElementById('err');
+    const v = id => document.getElementById(id).value.trim(), err = document.getElementById('err');
     if (!v('name') || !v('email') || !v('msg')) { err.textContent = 'Please fill in your name, email, and message.'; return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) { err.textContent = 'Please enter a valid email address.'; return; }
     err.textContent = '';
-    const ticket = 'LP-' + Date.now().toString(36).toUpperCase();
-    const subject = `Lungitude+ Help Ticket ${ticket}: ${v('topic')}`;
-    const body = `Ticket: ${ticket}\nName: ${v('name')}\nEmail: ${v('email')}\nTopic: ${v('topic')}\nDevice: ${v('device') || 'Not provided'}\n\nMessage:\n${v('msg')}`;
+    const id = 'LP-' + Date.now().toString(36).toUpperCase();
+    const subject = `Lungitude+ Help Ticket ${id}: ${v('topic')}`;
+    const body = `Ticket: ${id}\nName: ${v('name')}\nEmail: ${v('email')}\nTopic: ${v('topic')}\nDevice: ${v('device') || 'Not provided'}\n\nMessage:\n${v('msg')}`;
     location.href = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     document.getElementById('ok').style.display = 'block';
   });
