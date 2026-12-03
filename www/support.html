@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · Lungitude+</title>
+<style>
+  :root { --ink:#1d1d2b; --dim:#4a4a5c; --brand:#3d5aa8; --bg:#f6f7fb; --card:#ffffff; --line:rgba(127,127,160,.25); --field:#f1f2f8; }
+  @media (prefers-color-scheme: dark) { :root { --ink:#f1f2f8; --dim:#b8bacb; --brand:#8fb3ff; --bg:#0b0b25; --card:#14143a; --field:#1d1d4a; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  header { background:linear-gradient(135deg,#0b0b3a,#3a33c9); color:#fff; padding:36px 20px 28px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  .brand { font-size:22px; font-weight:600; background:linear-gradient(90deg,#e6a8ff,#f6b3a8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .brand b { color:#4fb6f0; -webkit-text-fill-color:#4fb6f0; font-weight:500; }
+  h1 { margin:8px 0 4px; font-size:30px; }
+  header p { margin:0; opacity:.85; }
+  main { padding:24px 20px 60px; }
+  h2 { font-size:21px; margin:30px 0 12px; }
+  p { color:var(--dim); }
+  a { color:var(--brand); }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; margin:10px 0; }
+  summary { cursor:pointer; padding:14px 16px; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:12px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; color:var(--brand); font-size:20px; line-height:1; }
+  details[open] summary::after { content:"–"; }
+  details p { margin:0; padding:0 16px 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+  label { display:block; font-weight:600; font-size:14px; margin:14px 0 6px; }
+  input, select, textarea { width:100%; padding:12px; border-radius:10px; border:1px solid var(--line); background:var(--field); color:var(--ink); font:inherit; }
+  textarea { min-height:130px; resize:vertical; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:560px) { .row { grid-template-columns:1fr; } }
+  button { margin-top:18px; width:100%; padding:14px; border:0; border-radius:10px;
